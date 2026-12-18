@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>SpeedEx — YouTube Speed</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-badge" aria-hidden="true">▶▶</span>
+        <div>
+          <h1 class="brand-title">SpeedEx</h1>
+          <p id="status-text" class="status-text">Checking tab…</p>
+        </div>
+      </div>
+      <button type="button" id="reset-btn" class="reset-btn" title="Reset speed to 1×">Reset 1×</button>
+    </header>
+
+    <section class="speed-card" aria-label="Playback speed control">
+      <div class="readout-row">
+        <label for="speed-slider" class="readout-label">Playback Speed</label>
+        <output id="speed-output" for="speed-slider" class="speed-output">1×</output>
+      </div>
+
+      <div class="slider-wrap">
+        <input
+          type="range"
+          id="speed-slider"
+          min="0.25"
+          max="10"
+          step="0.05"
+          value="1"
+          aria-valuetext="1x speed"
+        >
+        <div class="slider-bounds" aria-hidden="true">
+          <span>0.25×</span>
+          <span>2.5×</span>
+          <span>5×</span>
+          <span>7.5×</span>
+          <span>10×</span>
+        </div>
+      </div>
+
+      <div class="step-row" role="group" aria-label="Fine-tune speed">
+        <button type="button" class="step-btn" data-delta="-0.25">−0.25×</button>
+        <button type="button" class="step-btn" data-delta="-0.1">−0.1×</button>
+        <button type="button" class="step-btn" data-delta="0.1">+0.1×</button>
+        <button type="button" class="step-btn" data-delta="0.25">+0.25×</button>
+      </div>
+
+      <div id="predictor" class="predictor" aria-live="polite">
+        <div class="predictor-main">
+          <span class="predictor-label">Time to finish</span>
+          <strong id="predictor-remaining" class="predictor-value">—</strong>
+        </div>
+        <p id="predictor-meta" class="predictor-meta">Open a YouTube video to predict completion time</p>
+        <div class="predictor-compare" aria-label="Time to finish at common speeds">
+          <div class="predictor-chip" data-compare="2">
+            <span>2×</span>
+            <strong id="pred-2x">—</strong>
+          </div>
+          <div class="predictor-chip" data-compare="3">
+            <span>3×</span>
+            <strong id="pred-3x">—</strong>
+          </div>
+          <div class="predictor-chip" data-compare="5">
+            <span>5×</span>
+            <strong id="pred-5x">—</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="presets-section" aria-label="Speed presets">
+      <div class="presets-grid">
+        <button type="button" class="preset-btn" data-speed="1">1×</button>
+        <button type="button" class="preset-btn" data-speed="1.25">1.25×</button>
+        <button type="button" class="preset-btn" data-speed="1.5">1.5×</button>
+        <button type="button" class="preset-btn" data-speed="2">2×</button>
+        <button type="button" class="preset-btn" data-speed="3">3×</button>
+        <button type="button" class="preset-btn" data-speed="5">5×</button>
+        <button type="button" class="preset-btn" data-speed="8">8×</button>
+        <button type="button" class="preset-btn" data-speed="10">10×</button>
+      </div>
+    </section>
+
+    <section class="settings-section" aria-label="Settings">
+      <label class="toggle-row">
+        <span>Remember speed across videos</span>
+        <input type="checkbox" id="opt-remember" checked>
+      </label>
+      <label class="toggle-row">
+        <span>Show on-player control</span>
+        <input type="checkbox" id="opt-overlay" checked>
+      </label>
+      <label class="toggle-row">
+        <span>Keyboard shortcuts (<kbd>[</kbd> <kbd>]</kbd> <kbd>\</kbd>)</span>
+        <input type="checkbox" id="opt-shortcuts" checked>
+      </label>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+/* Minimal host positioning for the Shadow DOM root inside YouTube's player */
+#speedex-player-root {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 60;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+#speedex-player-root[data-embed="true"] {
+  top: 56px;
+}
+
+#movie_player:hover #speedex-player-root,
+.html5-video-player:hover #speedex-player-root,
+#speedex-player-root:focus-within,
+#speedex-player-root[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#speedex-osd-root {
+  position: absolute;
+  top: 16%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 61;
+  pointer-events: none;
+}
